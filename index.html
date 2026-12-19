@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vespera Client (Веспера клиент) — визуальный клиент и лаунчер для Minecraft</title>
+<link rel="canonical" href="https://vesperaclient.pages.dev/">
+<link rel="alternate" hreflang="ru" href="https://vesperaclient.pages.dev/">
+<link rel="alternate" hreflang="en" href="https://vesperaclient.pages.dev/?lang=en">
+<link rel="alternate" hreflang="uk" href="https://vesperaclient.pages.dev/?lang=uk">
+<link rel="alternate" hreflang="x-default" href="https://vesperaclient.pages.dev/">
+<!-- Google Search Console: <meta name="google-site-verification" content=""> -->
+<meta name="yandex-verification" content="8f62497915eb1196">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Vespera Client","alternateName":["Веспера клиент","Vespera"],"url":"https://vesperaclient.pages.dev/"}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Vespera Client",
+  "alternateName": ["Веспера Клиент", "Веспера", "Vespera", "Vespera Launcher", "Веспера лаунчер"],
+  "url": "https://vesperaclient.pages.dev/",
+  "operatingSystem": "Windows",
+  "applicationCategory": "Game"
+}
+</script>
+<meta name="description" content="Vespera Client (Веспера клиент) — лаунчер Minecraft со своими визуалами: эффекты удара, атмосфера, ножи и раскраски, редактор HUD. Только визуал, без читов.">
+<meta name="theme-color" content="#090b12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vespera Client">
+<meta property="og:url" content="https://vesperaclient.pages.dev/">
+<meta property="og:title" content="Vespera Client для Minecraft">
+<meta property="og:description" content="Лаунчер Minecraft со своими визуалами: эффекты удара, атмосфера, ножи и раскраски, редактор HUD. Только визуал, без читов.">
+<meta property="og:image" content="https://vesperaclient.pages.dev/img/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/img/icon-192.png">
+<link rel="preload" href="fonts/Unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sky-map.css">
+<script defer src="sky-map.js"></script>
+<link rel="stylesheet" href="demo.css">
+<script defer src="cos3d.js"></script>
+<script defer src="demo.js"></script>
+<script defer src="site.js"></script>
+<script defer src="emotes.js"></script>
+<script defer src="fx.js"></script>
+<link rel="stylesheet" href="account.css">
+<script defer src="account.js"></script>
+<script defer src="promo.js"></script>
+<script defer src="i18n.js"></script>
+<style>#sign-in{display:none!important}</style>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true" width="0" height="0">
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
+  <symbol id="panels" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/><path d="M14 6.5h7M17.5 3v7"/></symbol>
+  <symbol id="palette" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 1 9-9c0 2-1 3-3.4 3H15a1.8 1.8 0 0 0-1.6 2.6C14.3 19.5 14.1 21 12 21Z"/><path stroke-width="2.8" d="M7.7 14h.01M8.2 9.1h.01M12.8 7.3h.01M16.9 10h.01"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="gauge" viewBox="0 0 24 24"><path d="M4.3 19a10 10 0 1 1 15.4 0ZM12 15l5-6M5.5 12h1M8 8l.7.7M12 6v1"/><circle cx="12" cy="15" r="1"/></symbol>
+  <symbol id="impact" viewBox="0 0 24 24"><path d="M11 3c1.3 6.2 2.8 7.7 9 9-6.2 1.3-7.7 2.8-9 9-1.3-6.2-2.8-7.7-9-9 6.2-1.3 7.7-2.8 9-9ZM17 7l3-3M5 18l-2 2m14-2 2 2M5 6 4 5"/></symbol>
+  <symbol id="camera" viewBox="0 0 24 24"><rect x="2" y="5" width="13.5" height="14" rx="3"/><path d="m15.5 10 5.1-3.2c.6-.35 1.4 0 1.4.8v8.8c0 .8-.8 1.15-1.4.8L15.5 14M6 9h3"/></symbol>
+  <symbol id="peaks" viewBox="0 0 24 24"><circle cx="17" cy="6" r="3"/><path d="M2 20 9 6l7 14H2Zm11-6 3-3 6 9h-6M6 12l2 2 2.5-2 2 1.5"/></symbol>
+  <symbol id="box" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="14" rx="3"/><path d="M8 6V4h8v2M2 12h8m4 0h8m-12-1h4v4h-4z"/></symbol>
+  <symbol id="hud" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3"/><rect x="7" y="8" width="10" height="8" rx="1.5"/><path d="M11 8v8"/></symbol>
+  <symbol id="wing" viewBox="0 0 24 24"><path d="M6 19C3 11 7 7 13 6c4-.8 6-1.5 9-4 0 4-1.5 7-5 9h2c-1 3-4 5-7 5h1.5c-1 2-4 3-7.5 3Zm-4 3 11-11"/></symbol>
+  <symbol id="boost" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8L20 9h-7z"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2a20 20 0 0 0 8 3v6c0 5-3.2 8.5-8 11-4.8-2.5-8-6-8-11V5a20 20 0 0 0 8-3ZM8.5 12l2.4 2.4 4.9-5"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-6.5 6.5M10 20H4v-6m0 6 6.5-6.5"/></symbol>
+  <symbol id="mark" viewBox="0 0 100 100"><path d="M50 5Q52 16 63 20 52 24 50 35 48 24 37 20 48 16 50 5ZM5 28h24l21 31 21-31h24L50 96Z"/></symbol>
+</svg>
+
+
+<canvas class="sky" aria-hidden="true"></canvas>
+<header class="nav">
+  <a class="nav-brand" aria-label="Vespera — наверх" href="#top"><svg viewBox="0 0 100 100" class="mark" aria-hidden="true"><use href="#mark"/></svg><span>Vespera</span></a>
+  <button type="button" class="nav-toggle" aria-label="Меню" aria-controls="sections" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg></button>
+  <nav id="sections" class="nav-links" aria-label="Разделы">
+    <a href="#features">Возможности</a>
+    <a href="#demo">Модули</a>
+    <a href="#launcher">Лаунчер</a>
+    <a href="#pricing">Тарифы</a>
+    <a href="#faq">Вопросы</a>
+  </nav>
+  <div class="loc">
+    <button type="button" id="loc-btn" class="btn btn-ghost btn-sm" aria-haspopup="true" aria-expanded="false" aria-controls="loc-pop"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><span id="loc-label">RU · ₽</span></button>
+    <div id="loc-pop" class="loc-pop" hidden>
+      <p class="loc-h">Язык</p><div class="loc-row" id="loc-langs"></div>
+      <p class="loc-h">Валюта</p><div class="loc-row" id="loc-curs"></div>
+    </div>
+  </div>
+  <button id="sign-in" class="btn btn-ghost btn-sm" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg><span>Войти</span></button>
+  <a class="btn btn-primary btn-sm" href="https://github.com/soglasenka99/Launcher/releases/latest" data-vx-dl><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#download"/></svg>Скачать</a>
+</header>
+
+<main id="landing">
+
+  <!-- 1. Первый экран -->
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#shield"/></svg>Fabric 1.21.11 · только визуал</span>
+      <h1>Vespera Client — вечерняя<br> звезда твоего <span class="accent">Minecraft</span></h1>
+      <p class="lead">Веспера — клиент для Minecraft с собственным лаунчером. Настрой HUD, эффекты, косметику и эмоции. Игра остаётся честной.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/soglasenka99/Launcher/releases/latest" data-vx-dl><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#download"/></svg>Скачать лаунчер</a>
+        <a class="btn btn-ghost" href="#features">Что внутри<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#down"/></svg></a>
+      </div>
+      <p class="hero-meta"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 0h7v7H0zm9 0h7v7H9zM0 9h7v7H0zm9 0h7v7H9z"/></svg>Windows 10 / 11 · Minecraft 1.21.11 Fabric</p>
+    </div>
+    <div class="panorama"><img class="hero-bg" width="1715" height="917" src="img/hero.webp" srcset="img/hero-820.webp 820w, img/hero.webp 1715w" sizes="(max-width: 720px) 90vw, 1180px" alt="Закат над горами в Minecraft с Vespera" fetchpriority="high"></div>
+  </section>
+
+  <section class="section" id="features" tabindex="-1">
+    <h2>Созвездие <span class="accent">модулей</span></h2>
+    <div class="atlas">
+      <div class="chips"></div>
+      <div class="chart">
+        <div class="axes"></div>
+        <div class="branch"></div>
+        <div class="star-tip" hidden><b></b><span></span></div>
+      </div>
+      <p class="guide">Выбери категорию, чтобы раскрыть её звёзды.</p>
+      <div class="sr"></div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Vespera в цифрах">
+    <div class="stat"><b id="online">—</b><span>сейчас в сети</span></div>
+    <div class="stat"><b id="players">—</b><span>игроков</span></div>
+    <div class="stat"><b id="total">—</b><span>визуальных модулей</span></div>
+    <div class="stat"><b>24</b><span>эмоции</span></div>
+    <div class="stat"><b>22</b><span>темы лаунчера</span></div>
+  </section>
+
+  <section class="section" id="demo" tabindex="-1">
+    <h2>Покрути настройки <span class="accent">до скачивания</span></h2>
+    <p class="section-lead">В игре это меню открывается на <kbd>Right Shift</kbd>. Выбери косметику, листай варианты и крути персонажа мышью — модели те же, что в игре.</p>
+    <div class="console showcase">
+      <div class="groups" role="group" aria-label="Разделы меню"></div>
+      <div class="switches" role="group" aria-label="Модули"></div>
+      <div class="preview">
+        <img src="img/night.webp" alt="Ночной пейзаж в игре" width="1920" height="1080" loading="lazy">
+        <div class="caption" aria-live="polite">
+          <small>Кадр из игры</small>
+          <h3>Vespera</h3>
+          <p></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Лаунчер -->
+  <section class="section" id="launcher" tabindex="-1">
+    <span class="badge">Лаунчер</span>
+    <h2>Всё в одном окне</h2>
+    <p class="section-lead">Сам качает Java, сам обновляется одной кнопкой. Моды, миры, друзья и Арсенал — без лишних программ.</p>
+    <div class="pair">
+      <article class="playground">
+        <h3>24 эмоции</h3>
+        <canvas id="dance" aria-hidden="true"></canvas>
+        <div class="emote-picker">
+          <button id="emote-button" aria-haspopup="listbox" aria-controls="emote-list" aria-expanded="false" disabled>
+            <span class="sr">Эмоция </span><span id="emote-name">Шаффл</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="emote-popup" inert>
+            <ul id="emote-list" tabindex="-1" role="listbox" aria-label="Эмоции"></ul>
+          </div>
+        </div>
+      </article>
+      <article class="playground">
+        <h3>22 темы лаунчера</h3>
+        <div class="mock" aria-hidden="true">
+          <div><svg viewBox="0 0 100 100" class="mark"><use href="#mark"/></svg>Играть<br>Моды<br>Миры<br>Профиль</div>
+          <div><strong>Vespera</strong><b>Играть</b></div>
+        </div>
+        <div class="palette" role="group" aria-label="Палитра лаунчера"></div>
+        <output id="theme-name"></output>
+      </article>
+    </div>
+    <div class="bento">
+      <figure class="bento-item bento-wide">
+        <div class="shot"><img src="img/shot-arsenal.webp" width="1200" height="800" decoding="async" alt="Арсенал: керамбит с раскраской и наклейками" loading="lazy"></div>
+        <figcaption><b>Арсенал</b> Ножи, раскраски, кейсы и наклейки</figcaption>
+      </figure>
+      <figure class="bento-item">
+        <div class="shot"><img src="img/shot-mods.webp" width="1200" height="800" decoding="async" alt="Раздел модов лаунчера" loading="lazy"></div>
+        <figcaption><b>Моды</b> Включай и ищи моды в Мастерской</figcaption>
+      </figure>
+      <figure class="bento-item">
+        <div class="shot"><img src="img/shot-friends.webp" width="1200" height="800" decoding="async" alt="Друзья в лаунчере" loading="lazy"></div>
+        <figcaption><b>Друзья</b> Видно, кто где играет, — заходи к ним</figcaption>
+      </figure>
+      <figure class="bento-item">
+        <div class="shot"><img src="img/shot-pet.webp" width="1200" height="800" decoding="async" alt="Комната питомца" loading="lazy"></div>
+        <figcaption><b>Питомец</b> Растёт, пока ты играешь</figcaption>
+      </figure>
+      <figure class="bento-item">
+        <div class="shot"><img src="img/shot-profile.webp" width="1200" height="800" decoding="async" alt="Профиль игрока" loading="lazy"></div>
+        <figcaption><b>Профиль</b> Время в игре и достижения</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="fair">
+    <h2>Честно: <span class="accent">только визуал</span></h2>
+    <p class="section-lead">Vespera не даёт преимущества в бою. Поэтому её можно ставить и спокойно играть на серверах.</p>
+    <div class="pair">
+      <article><h3>Что есть</h3>
+        <ul><li>HUD и редактор интерфейса</li><li>Эффекты удара, прыжка и мира</li><li>Крылья, нимбы, шляпы, питомцы</li><li>24 эмоции и 22 темы лаунчера</li><li>Друзья, пати и профиль</li></ul>
+      </article>
+      <article><h3>Чего нет и не будет</h3>
+        <ul><li>Аимов, аур и автокликов</li><li>Видения сквозь стены</li><li>Обходов античитов</li><li>Всего, за что банят</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5. Тарифы -->
+  <section class="section" id="pricing" tabindex="-1">
+    <span class="badge">Тарифы</span>
+    <h2>Выбери свой срок</h2>
+    <p class="section-lead">Во всех тарифах одно и то же: весь клиент, все обновления и поддержка. Ключ привязан к твоему ПК.</p>
+    <div class="plans">
+      <article class="plan">
+        <svg class="plan-mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg>
+        <h3>2 недели</h3>
+        <p class="price" data-usd="1.29"><b>57</b> грн</p>
+        <p class="plan-note">На каникулы</p>
+        <a class="btn btn-ghost" href="https://send.monobank.ua/jar/972ztrndQU?a=57" target="_blank" rel="noopener">Оплатить в банку<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#out"/></svg></a>
+      </article>
+      <article class="plan plan-popular">
+        <svg class="plan-mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg>
+        <span class="plan-tag">Выгоднее всего</span>
+        <h3>Месяц</h3>
+        <p class="price" data-usd="2.29"><b>100</b> грн</p>
+        <a class="btn btn-primary" href="https://send.monobank.ua/jar/972ztrndQU?a=100" target="_blank" rel="noopener">Оплатить в банку<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#out"/></svg></a>
+      </article>
+      <article class="plan">
+        <svg class="plan-mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg>
+        <h3>3 месяца</h3>
+        <p class="price" data-usd="5.69"><b>250</b> грн</p>
+        <p class="plan-note">Дешевле на 17%, чем по месяцу</p>
+        <a class="btn btn-ghost" href="https://send.monobank.ua/jar/972ztrndQU?a=250" target="_blank" rel="noopener">Оплатить в банку<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#out"/></svg></a>
+      </article>
+    </div>
+    <p class="fine price-rate" id="price-rate" hidden></p>
+    <ul class="plan-includes">
+      <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg>134 визуальных модуля и редактор HUD</li>
+      <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg>Арсенал: ножи, раскраски, наклейки</li>
+      <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg>Косметика, эмоции, граффити</li>
+      <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg>Все обновления, пока действует ключ</li>
+    </ul>
+    <p class="fine">Как купить: оплати в банку Monobank (можно с любой карты), в комментарии укажи тариф и ID ПК из лаунчера, потом напиши в Discord — пришлём ключ. Можно и через FunPay. Минимальный срок — 2 недели. Две недели подряд можно взять не больше двух раз, дальше — месяц.</p>
+    <form class="promo" id="promo" novalidate>
+      <h3>Есть промокод?</h3>
+      <p class="promo-lead">Получи пробный доступ. ID ПК — в лаунчере, на экране активации.</p>
+      <div class="promo-row">
+        <input id="promoCode" placeholder="Промокод" autocomplete="off" spellcheck="false" aria-label="Промокод" maxlength="32">
+        <input id="promoHw" placeholder="ID ПК: XXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" aria-label="ID ПК" maxlength="24">
+        <button class="btn btn-primary" type="submit">Получить код</button>
+      </div>
+      <p class="promo-msg" id="promoMsg" role="status" aria-live="polite"></p>
+      <div class="promo-out" id="promoOut" hidden>
+        <code id="promoKey"></code>
+        <button class="btn btn-ghost" type="button" id="promoCopy">Копировать</button>
+        <p>Вставь этот код в лаунчер → «Активировать». Он работает только на этом ПК.</p>
+      </div>
+    </form>
+  </section>
+
+  <!-- 6. Вопросы -->
+  <section class="section" id="faq" tabindex="-1">
+    <span class="badge">Вопросы</span>
+    <h2>Частые вопросы</h2>
+    <div class="faq">
+      <details>
+        <summary>Это чит? Меня забанят?</summary>
+        <p>Нет. В Vespera только визуал: ничего не видно сквозь стены, ничего не помогает целиться или бить. Это как ресурспак и шейдеры, только удобнее.</p>
+      </details>
+      <details>
+        <summary>Какие версии Minecraft?</summary>
+        <p>Все визуалы — на 1.21.11 Fabric. Ещё в лаунчере есть 1.21.4, 1.20.1, 1.16.5 и 1.12.2 с модами на оптимизацию.</p>
+      </details>
+      <details>
+        <summary>Пойдёт ли на моём ПК?</summary>
+        <p>Нужен Windows 10 или 11. Комфортно — с видеокарты уровня RTX 3060.</p>
+      </details>
+      <details>
+        <summary>Как купить и получить ключ?</summary>
+        <p>Оплати выбранный тариф в банку Monobank (кнопка «Оплатить в банку» в тарифах, подойдёт любая карта), в комментарии укажи тариф и ID ПК — он есть в лаунчере в окне ключа. Потом напиши в Discord, пришлём ключ — вставляешь его в лаунчер, готово.</p>
+      </details>
+      <details>
+        <summary>Можно перенести ключ на другой ПК?</summary>
+        <p>Ключ привязан к одному ПК. Поменял компьютер — напиши в поддержку.</p>
+      </details>
+      <details>
+        <summary>Где поддержка?</summary>
+        <p>В Discord. Из лаунчера можно сразу отправить отчёт о проблеме — с логами, без ключа и личных данных.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 7. Финальный призыв -->
+  <section class="cta">
+    <img class="cta-bg" width="1920" height="1080" src="img/night.webp" alt="Горы под звёздным небом в Minecraft" loading="lazy">
+    <div class="cta-inner">
+      <h2>Зажги свою <span class="accent">звезду</span></h2>
+      <a class="btn btn-primary" href="https://github.com/soglasenka99/Launcher/releases/latest" data-vx-dl><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#download"/></svg>Скачать лаунчер</a>
+    </div>
+  </section>
+
+</main>
+
+<dialog id="login" aria-labelledby="login-title" aria-describedby="login-copy">
+  <form novalidate>
+    <button class="close" type="button" aria-label="Закрыть"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg>
+    <h2 id="login-title">Вход в Vespera</h2>
+    <p id="login-copy">Войди по почте, чтобы видеть подписку и ключ.</p>
+    <label for="acc-email">Почта</label>
+    <input id="acc-email" name="email" type="email" maxlength="254" autocomplete="email" spellcheck="false" required>
+    <label for="acc-pass">Пароль</label>
+    <input id="acc-pass" name="password" type="password" minlength="8" maxlength="128" autocomplete="current-password" required>
+    <label for="acc-nick" class="reg-only" hidden>Ник в игре <small>(необязательно)</small></label>
+    <input id="acc-nick" name="nick" class="reg-only" hidden maxlength="16" pattern="[A-Za-z0-9_]{3,16}" autocomplete="nickname" spellcheck="false">
+    <p class="login-error" role="alert"></p>
+    <button class="btn btn-primary" type="submit">Войти</button>
+    <p class="login-switch"><button type="button" class="link" id="acc-mode">Нет аккаунта? Зарегистрироваться</button>
+      <a class="link login-only" href="https://discord.gg/bSdvuKSnUz" target="_blank" rel="noopener">Забыли пароль?</a></p>
+  </form>
+</dialog>
+
+<main id="account" hidden aria-labelledby="account-title">
+  <a href="#top" class="back"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>На главную</a>
+  <h1 id="account-title" tabindex="-1">Личный кабинет</h1>
+  <section class="profile" aria-label="Профиль">
+    <div class="profile-banner">
+      <svg viewBox="0 0 440 128" aria-hidden="true">
+        <path d="m0 38 89 48 102-61 90 48 83-42 76 83M191 25l18 78 72-30"/>
+        <circle cx="89" cy="86" r="3"/><circle cx="191" cy="25" r="3"/><circle cx="281" cy="73" r="3"/><circle cx="364" cy="31" r="2"/><circle cx="209" cy="103" r="2"/>
+        <path class="flare" d="m281 53 3 17 17 3-17 3-3 17-3-17-17-3 17-3Z"/>
+      </svg>
+    </div>
+    <div class="identity">
+      <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg>
+      <h2 id="nickname"></h2>
+    </div>
+    <dl>
+      <div><dt>Почта</dt><dd id="acc-mail"></dd></div>
+      <div><dt>Подписка</dt><dd id="membership"></dd></div>
+      <div><dt>Ключ</dt><dd><code id="masked"></code> <button type="button" class="link" id="acc-copy" hidden>Копировать</button></dd></div>
+    </dl>
+    <form id="acc-key" class="acc-key" novalidate>
+      <label for="acc-code">Привязать ключ из лаунчера</label>
+      <input id="acc-code" maxlength="2000" autocomplete="off" spellcheck="false" placeholder="VSP1.…">
+      <p class="login-error" role="alert"></p>
+      <button class="btn btn-ghost" type="submit">Привязать</button>
+    </form>
+    <div class="account-actions">
+      <a class="btn btn-primary" href="https://github.com/soglasenka99/Launcher/releases/latest" data-vx-dl><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#download"/></svg>Скачать</a>
+      <button class="btn btn-ghost" id="sign-out">Выйти</button>
+    </div>
+  </section>
+  <p>Ключ хранится на сервере Vespera. Сменить пароль или почту — через поддержку в Discord.</p>
+</main>
+
+<footer class="footer">
+  <div class="footer-brand"><svg viewBox="0 0 100 100" class="mark" aria-hidden="true"><use href="#mark"/></svg><span>Vespera Client</span></div>
+  <nav class="footer-links" aria-label="Ссылки">
+    <a href="https://discord.gg/bSdvuKSnUz">Discord</a>
+    <a href="https://funpay.com/users/14348470/">FunPay</a>
+    <a href="#faq">Вопросы</a>
+  </nav>
+  <p class="footer-note">Vespera Client не связан с Mojang и Microsoft.</p>
+</footer>
+
+<script src="mirror.js" defer></script>
+</body>
+</html>

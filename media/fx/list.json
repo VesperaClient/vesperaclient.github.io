@@ -1,0 +1,45 @@
+{
+ "_": "Превью модулей на сайте: имя модуля (как в site/data/modules.json) → кадр (poster) и/или ролик (src) из игры. Без src показывается кадр.",
+ "clips": [
+  {
+   "name": "Wings",
+   "poster": "wings.webp"
+  },
+  {
+   "name": "Halo",
+   "poster": "halo.webp"
+  },
+  {
+   "name": "Hats",
+   "poster": "hats.webp"
+  },
+  {
+   "name": "China Hat",
+   "poster": "china-hat.webp"
+  },
+  {
+   "name": "Capes",
+   "poster": "capes.webp"
+  },
+  {
+   "name": "Backpack",
+   "poster": "backpack.webp"
+  },
+  {
+   "name": "Back Items",
+   "poster": "back-items.webp"
+  },
+  {
+   "name": "Sneakers",
+   "poster": "sneakers.webp"
+  },
+  {
+   "name": "Accessories",
+   "poster": "accessories.webp"
+  },
+  {
+   "name": "Pet",
+   "poster": "pet.webp"
+  }
+ ]
+}

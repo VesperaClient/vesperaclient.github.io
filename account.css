@@ -1,0 +1,64 @@
+.nav{width:min(1060px,94%)}
+.nav-links{margin-inline:auto}
+#sign-in{margin-right:8px}
+#login,.profile{border:1px solid #373e52;border-radius:20px;background:#121622;color:var(--text);box-shadow:0 20px 56px #03061455}
+#login{width:min(410px,92vw);padding:0;overflow:auto}
+#login[open]{animation:arrive .2s ease-out}
+#login::backdrop{background:#04060dcb}
+html:has(#login[open]){overflow:hidden}
+#login form{display:grid;gap:14px;padding:clamp(22px,5vw,34px)}
+#login h2{font-size:22px;margin:6px 0 0}
+#login p,#account>p{font-size:15px;color:#bec9da}
+#login .close{position:absolute;top:16px;right:16px;border-radius:50%;background:#242a3b;display:grid;place-items:center;width:40px;height:40px}
+#login label{margin-top:5px}
+#login input{width:100%;min-width:0;margin-top:-8px;border-radius:12px;padding:12px 14px;border:1px solid #474e62;background:#0b0e16;color:inherit;font:inherit}
+#login .login-error{color:#ffb2bb}
+#login .login-error:empty{display:none}
+#login .btn{margin-top:6px}
+.in-account .nav,.in-account .footer{display:none}
+#account{max-width:670px;text-align:left;padding-block:clamp(36px,8vh,86px)}
+#account h1{outline:none;font-size:clamp(26px,4.3vw,44px);margin:25px 0 30px}
+.back{display:inline-flex;gap:10px;align-items:center;color:#c2cee2;font-size:15px}
+.back:hover{color:var(--accent)}
+.profile{overflow:hidden;--pad:clamp(18px,4vw,32px)}
+.profile-banner{height:132px;position:relative;background:radial-gradient(ellipse at 78% 38%,#51438c,transparent 62%),linear-gradient(130deg,#206260,#162438 65%)}
+.profile-banner svg{height:100%;position:absolute;right:0;fill:#e8fbff}
+.profile-banner path:first-child{fill:none;stroke:#e4f4ff66}
+.profile-banner span{position:absolute;left:var(--pad);top:20px;background:#0b192be6;padding:5px 12px;border:1px solid #ffffff24;border-radius:24px;font-size:13px;color:#cdfdf5}
+.identity{position:relative;display:flex;align-items:end;gap:18px;margin:-38px var(--pad) 0}
+.identity .mark{background:#0a1420;border:5px solid #121622;border-radius:23px;padding:14px;width:92px;height:92px;flex:none}
+.identity h2{font-size:clamp(18px,3vw,26px);overflow-wrap:anywhere;line-height:1.35;margin:48px 0 5px}
+.profile dl{margin:26px var(--pad)}
+.profile dl div{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid #ffffff1f;padding-block:17px}
+.profile dt{color:#bec8d8}
+.profile dd{margin:0}
+#membership{color:var(--accent)}
+#membership:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 8px 2px 0;background:currentColor}
+.account-actions{display:flex;gap:12px;margin:var(--pad)}
+.account-actions a{flex:1}
+#account>p{margin-top:20px;text-wrap:pretty}
+@media(max-width:950px){.nav-links a{padding-inline:7px}.nav .btn{padding-inline:12px}}
+@media(max-width:840px){#sign-in{margin-left:auto}.nav .btn-primary{margin-left:0}}
+@media(max-width:570px){
+ .nav-brand{font-size:14px;gap:5px}
+ .nav .btn{font-size:13px;padding-inline:11px}
+ #sign-in .icon,.nav .btn-primary .icon{display:none}
+ .identity .mark{width:74px;height:74px;padding:10px}
+ .identity{gap:10px;margin-top:-31px}
+ .identity h2{margin-top:39px}
+ .account-actions .btn{min-height:46px;padding-inline:14px;font-size:15px}
+ #masked{font-size:13px}
+}
+@media(max-width:380px){.nav-brand span{display:none}.nav-brand .mark{width:34px;height:34px}}
+@media(max-width:360px){.account-actions{flex-direction:column}}
+
+/* вход по почте (Claude): переключатель режима, привязка ключа */
+#login .link,#account .link{background:none;border:0;padding:0;color:var(--accent,#7df5e2);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#login .login-switch{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:0}
+#login small{color:#8f9ab0;font-size:13px}
+.acc-key{display:grid;gap:10px;margin:0 var(--pad);padding-top:17px;border-top:1px solid #ffffff1f}
+.acc-key[hidden]{display:none}
+.acc-key input{width:100%;min-width:0;border-radius:12px;padding:12px 14px;border:1px solid #474e62;background:#0b0e16;color:inherit;font:inherit;font-size:14px}
+.acc-key .login-error{color:#ffb2bb;margin:0}.acc-key .login-error:empty{display:none}
+.acc-key .btn{justify-self:start}
+#acc-mail{word-break:break-all}

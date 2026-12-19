@@ -1,0 +1,60 @@
+kbd{border:1px solid #52566a;border-bottom-width:2px;padding:0 6px;border-radius:6px;font:inherit;font-size:.9em;color:#edeef6}
+.console {margin-top:36px;display:grid;grid-template-columns:184px minmax(230px,27%) 1fr;text-align:left;
+  border:1px solid #373c50;background:#10121cee;border-radius:20px;padding:10px;gap:10px}
+.groups,.switches {padding:8px;overflow:auto;scrollbar-width:thin;scrollbar-color:#52586c transparent;display:flex;flex-direction:column;gap:5px;height:430px}
+.groups button,.switches button {display:flex;align-items:center;text-align:left;gap:10px;padding:13px 12px;
+  font-size:15px;font-weight:550;border-radius:10px;color:#c2c9da}
+.groups button[aria-pressed=true] {background:#5ee6cf18;color:var(--accent)}
+.groups .icon{flex:none}
+.switches {border-inline:1px solid #ffffff13;padding-inline:12px}
+.switches>div {background:#ffffff06;border-radius:11px}
+.switches button {justify-content:space-between;width:100%;color:#f4f5fb}
+.console button:focus-visible {outline-offset:-3px}
+.console button:hover {background:#ffffff0d}
+.switches [role=switch]::after {content:"";width:30px;height:18px;border-radius:20px;flex:none;
+  background:radial-gradient(circle at 9px 50%,#d6d9e5 5px,transparent 6px),#50546c}
+.switches [aria-checked=true]::after {background:radial-gradient(circle at 21px 50%,#152626 5px,transparent 6px),var(--accent)}
+.switches label {display:flex;align-items:center;justify-content:space-between;padding:0 14px 12px;font-size:13px;color:#c7ccdc}
+.switches input{width:48%;accent-color:var(--accent);cursor:pointer}
+.switches input[type=color]{border:0;width:30px;height:24px;padding:0;background:none}
+.preview {position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:end;border-radius:13px;background:#121422}
+.preview img,.preview video {width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:-2}
+.preview img[src="img/night.webp"] {filter:brightness(1.35)}
+.preview video {opacity:0;transition:opacity .25s var(--ease)}
+.preview .playing {opacity:1}
+.preview .cos3d {position:absolute;top:0;right:0;width:66%;height:100%;z-index:0;cursor:grab}
+.preview .cos3d:active {cursor:grabbing}
+.preview.live3d .caption {position:relative;z-index:1;pointer-events:none}
+.preview.live3d .caption .variant {pointer-events:auto}
+.preview.live3d:before {background:linear-gradient(90deg,#050612d9 0%,#05061299 38%,transparent 62%)}
+.variant {display:flex;align-items:center;gap:6px;margin:4px 0 8px}
+.variant button {width:30px;height:30px;border-radius:9px;border:1px solid #ffffff30;background:#121322de;color:#f4f5fb;font-size:18px;line-height:1}
+.variant button:hover {background:#ffffff1a}
+.variant span {min-width:120px;text-align:center;font-size:14px;color:#e2e5ed}
+.groups .soon {margin:8px 4px 0;font-size:12.5px;line-height:1.4;color:#8b90a6}
+.preview:before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 32%,#050612c9 63%,#050612f0 100%)}
+.caption {padding:clamp(18px,2.5vw,32px);max-width:510px}
+.caption small{font-size:13px;color:#feffff;background:#121322de;border:1px solid #ffffff30;border-radius:20px;padding:4px 10px}
+.caption h3{font:600 clamp(20px,2.2vw,30px)/1.25 var(--font-head);margin:14px 0 6px}
+.caption p {color:#e2e5ed;font-size:15px;line-height:1.45}
+@media(max-width:1050px){
+ .console {grid-template-columns:minmax(250px,37%) 1fr}
+ .groups {grid-column:1/-1;flex-direction:row;flex-wrap:wrap;height:auto;padding:0}
+ .groups button {padding:10px;gap:6px}
+ .switches {border:0;padding:0;height:365px}
+}
+@media(max-width:700px){
+ .console{grid-template-columns:1fr;gap:12px}
+ .groups {display:grid;grid-template-columns:repeat(3,1fr)}
+ .groups button{font-size:13px;justify-content:center;padding:10px 0}
+ .groups .icon{display:none}
+ .groups:has(.soon){display:flex;align-items:center;gap:12px}
+ .groups:has(.soon) button{padding:10px 16px}
+ .groups .soon{margin:0}
+ .preview{grid-row:2;height:340px}
+ .preview .cos3d{width:100%;height:72%}
+ .preview.live3d:before{background:linear-gradient(transparent 50%,#050612e6 78%)}
+ .preview:before{background:linear-gradient(transparent 10%,#050612cf 48%,#050612f7 100%)}
+ .switches{height:230px}
+ .caption p{font-size:14px}
+}

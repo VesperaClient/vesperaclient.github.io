@@ -1,0 +1,716 @@
+{
+ "categories": [
+  {
+   "id": "VISUALS",
+   "name": "Визуалы",
+   "count": 42
+  },
+  {
+   "id": "COMBAT",
+   "name": "Эффекты боя",
+   "count": 32
+  },
+  {
+   "id": "INTERFACE",
+   "name": "Интерфейс",
+   "count": 23
+  },
+  {
+   "id": "WORLD",
+   "name": "Мир",
+   "count": 17
+  },
+  {
+   "id": "UTILITY",
+   "name": "Полезное",
+   "count": 10
+  },
+  {
+   "id": "COSMETICS",
+   "name": "Косметика",
+   "count": 10
+  },
+  {
+   "id": "PLAYERS",
+   "name": "Игроки",
+   "count": 0
+  },
+  {
+   "id": "WEATHER",
+   "name": "Погода",
+   "count": 0
+  }
+ ],
+ "modules": [
+  {
+   "name": "Hit Color",
+   "desc": "Вспышка цвета при получении урона",
+   "cat": "COMBAT"
+  },
+  {
+   "name": "Hurt Color",
+   "desc": "Свой цвет вспышки, когда враг получает урон",
+   "cat": "COMBAT"
+  },
+  {
+   "name": "Target HUD",
+   "desc": "Здоровье и броня цели",
+   "cat": "COMBAT"
+  },
+  {
+   "name": "Crosshair",
+   "desc": "Свой прицел: пресеты или нарисуй по пикселям",
+   "cat": "COMBAT"
+  },
+  {
+   "name": "Hit Burst",
+   "desc": "Вспышка на месте удара и счётчик серии",
+   "cat": "COMBAT"
+  },
+  {
+   "name": "Hit Particles",
+   "desc": "Частицы при ударе: искры, звёзды, сердечки, кристаллы…",
+   "cat": "COMBAT"
+  },
+  {
+   "name": "No Render",
+   "desc": "Убрать огонь, тыкву, тряску и прочее с экрана",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Hit Sounds",
+   "desc": "Свой звук удара и крита",
+   "cat": "COMBAT"
+  },
+  {
+   "name": "Totem & Mace Sounds",
+   "desc": "Свой звук тотема и удара булавой",
+   "cat": "COMBAT"
+  },
+  {
+   "name": "Hit Bubbles",
+   "desc": "Пузырь на цели при ударе",
+   "cat": "COMBAT"
+  },
+  {
+   "name": "Hit Trace",
+   "desc": "След удара: кольца висят в воздухе там, куда ты попал",
+   "cat": "COMBAT"
+  },
+  {
+   "name": "Swing Trail",
+   "desc": "Светящийся серп в воздухе на каждый взмах оружием",
+   "cat": "COMBAT"
+  },
+  {
+   "name": "Weapon Trail",
+   "desc": "Светящийся след за клинком во время взмаха",
+   "cat": "COMBAT"
+  },
+  {
+   "name": "Replay",
+   "desc": "Откат: последние секунды игры в ролик по F10 (клавишу можно сменить)",
+   "cat": "UTILITY"
+  },
+  {
+   "name": "Death Animations",
+   "desc": "Красивая смерть игрока: распад, пепел, душа, вихрь, подарок, карты",
+   "cat": "COMBAT"
+  },
+  {
+   "name": "Mace Smash",
+   "desc": "Удар булавой в падении: воронка, цепи и куб с молниями",
+   "cat": "COMBAT"
+  },
+  {
+   "name": "Target Glow",
+   "desc": "Цель окрашивается и по ней бежит светящаяся полоса",
+   "cat": "COMBAT"
+  },
+  {
+   "name": "After Image",
+   "desc": "Призрачный след: светящиеся копии тела остаются позади и тают",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Gibs",
+   "desc": "Убитый разлетается на куски, брызги и пятна на полу",
+   "cat": "COMBAT"
+  },
+  {
+   "name": "Death Marker",
+   "desc": "Метка места смерти: столб, расстояние и таймер",
+   "cat": "UTILITY"
+  },
+  {
+   "name": "Pings",
+   "desc": "Метки для друзей в пати: ромб с ником, круги и рамка на цели",
+   "cat": "UTILITY"
+  },
+  {
+   "name": "Waypoints",
+   "desc": "Свои метки на карте мира и ивенты с координатами",
+   "cat": "UTILITY"
+  },
+  {
+   "name": "Graffiti",
+   "desc": "Рисунки баллончиком на блоках, круговое меню выбора",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Emotes",
+   "desc": "Эмоции всего тела: танцы, приветствия и позы для игроков Vespera рядом",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Dynamic Light",
+   "desc": "Факел и другие светящиеся предметы в руке освещают всё вокруг",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "New Year",
+   "desc": "Снег на блоках, гирлянда, снеговик-питомец и подарки при убийстве",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Nature FX",
+   "desc": "Всплески и круги на воде, капли и пылинки в солнечных лучах",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Death Cam",
+   "desc": "После смерти: облёт места гибели или, как в CS, камера на убийцу",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Kill Cam",
+   "desc": "Повтор последнего убийства: камера облетает место (клавиша V)",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Photo Mode",
+   "desc": "Фоторежим: камера, фильтры и снимок с рамкой (F6)",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Cinematic Titles",
+   "desc": "Название биома как в кино, когда заходишь в новое место",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Echo Chat",
+   "desc": "Сообщения из чата облачком над тем, кто написал",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Status",
+   "desc": "Плашка над тобой: «строю», «фоткаю», «AFK» — видят игроки Vespera",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Minimap",
+   "desc": "Мини-карта местности вокруг (без мобов и игроков)",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Seasonal HUD",
+   "desc": "Сезонное оформление панелей HUD",
+   "cat": "WORLD"
+  },
+  {
+   "name": "Status Bars",
+   "desc": "Полоски здоровья, голода, брони и опыта вместо значков",
+   "cat": "INTERFACE"
+  },
+  {
+   "name": "Island",
+   "desc": "Плашка сверху: тотем, убийство, зелья, поломка брони, музыка",
+   "cat": "INTERFACE"
+  },
+  {
+   "name": "Smart HUD",
+   "desc": "Боевые панели — только в бою, остальное тускнеет в покое",
+   "cat": "INTERFACE"
+  },
+  {
+   "name": "Slash Mark",
+   "desc": "Светящийся разрез на цели при ударе",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Shulker Preview",
+   "desc": "Содержимое шалкера при наведении",
+   "cat": "UTILITY"
+  },
+  {
+   "name": "Glint",
+   "desc": "Свой узор и цвет блеска зачарований (Custom Enchant)",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Chat+",
+   "desc": "Время у сообщений, склейка повторов, команды в любой раскладке",
+   "cat": "INTERFACE"
+  },
+  {
+   "name": "Tab Ping",
+   "desc": "Пинг цифрой в списке игроков",
+   "cat": "INTERFACE"
+  },
+  {
+   "name": "CS Tab",
+   "desc": "Таблица игроков по TAB как в CS: убийства, смерти, пинг",
+   "cat": "INTERFACE"
+  },
+  {
+   "name": "Footprints",
+   "desc": "Отпечатки шагов на земле",
+   "cat": "WORLD"
+  },
+  {
+   "name": "Death Screen",
+   "desc": "Свой экран смерти: причина, сколько прожил, координаты",
+   "cat": "INTERFACE"
+  },
+  {
+   "name": "Cubes",
+   "desc": "Парящие светящиеся кубики вокруг",
+   "cat": "WORLD"
+  },
+  {
+   "name": "Sword Anims",
+   "desc": "Анимации для обычных мечей и булавы: пропеллер, подброс, раскрутка…",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "PvP Items",
+   "desc": "Подсветка тотемов, чарок, перлов в инвентаре",
+   "cat": "COMBAT"
+  },
+  {
+   "name": "FT Helper",
+   "desc": "Подсказки для FunTime: радиусы, откаты, аукцион, ивенты",
+   "cat": "UTILITY"
+  },
+  {
+   "name": "Projectile Trails",
+   "desc": "Светящиеся шлейфы за стрелами, жемчугом, снежками",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Totem Pop",
+   "desc": "Эффект и счётчик, когда срабатывает тотем",
+   "cat": "COMBAT"
+  },
+  {
+   "name": "Target Marker",
+   "desc": "Эффект вокруг цели: призраки, духи, кольцо, светлячки, волны…",
+   "cat": "COMBAT"
+  },
+  {
+   "name": "Render Quality",
+   "desc": "Качество свечения и плавность эффектов Vespera",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Damage Numbers",
+   "desc": "Всплывающие цифры урона",
+   "cat": "COMBAT"
+  },
+  {
+   "name": "Kill Effect",
+   "desc": "Объёмный эффект, когда цель умирает",
+   "cat": "COMBAT"
+  },
+  {
+   "name": "Kill Flash",
+   "desc": "Вспышка краёв экрана при убийстве",
+   "cat": "COMBAT"
+  },
+  {
+   "name": "Jump Circles",
+   "desc": "21 эффект под ногами при прыжке",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Block Wave",
+   "desc": "Волна по блокам при прыжке и приземлении",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Motion Blur",
+   "desc": "Плавная картинка: размытие в движении",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Bloom & Glow",
+   "desc": "Мягкое свечение факелов, ламп, лавы, зачарований и ников",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Menu Blur",
+   "desc": "Расфокус фона и аберрация при открытом меню",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "UI Animations",
+   "desc": "Плавное появление инвентаря, меню, чата и TAB",
+   "cat": "INTERFACE"
+  },
+  {
+   "name": "Chunk Animator",
+   "desc": "Чанки плавно выезжают при загрузке",
+   "cat": "WORLD"
+  },
+  {
+   "name": "WorldFlow",
+   "desc": "Камера красиво опускается к персонажу при входе в мир",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Jump Particles",
+   "desc": "Частицы из-под ног при прыжке и приземлении",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Sky FX",
+   "desc": "Падающие звёзды, радуга после дождя, светлячки",
+   "cat": "WORLD"
+  },
+  {
+   "name": "Step FX",
+   "desc": "Пыль из-под ног цвета блока",
+   "cat": "WORLD"
+  },
+  {
+   "name": "Seasons",
+   "desc": "Осень, зима и весна: цвета, листопад, снег",
+   "cat": "WORLD"
+  },
+  {
+   "name": "Swing Animation",
+   "desc": "Свои анимации взмаха: плавный, наклон, веер, рубящий, укол",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Trajectories",
+   "desc": "Куда полетят жемчуг, стрелы, зелья и снежки",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Trails",
+   "desc": "Шлейф за спиной: 18 стилей — комета, пламя, бабочки, молнии и др.",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Skeleton",
+   "desc": "Светящийся скелет поверх игрока — как рентген",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Player Aura",
+   "desc": "Подсветка игроков аурой — цвет, свечение, искры",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Fog",
+   "desc": "Туман по миру: своя дальность и цвет",
+   "cat": "WORLD"
+  },
+  {
+   "name": "Realistic Rain",
+   "desc": "Реалистичный ливень вместо дождя Minecraft",
+   "cat": "WORLD"
+  },
+  {
+   "name": "Rain FX",
+   "desc": "Круги от капель, яркие струи и брызги дождя",
+   "cat": "WORLD"
+  },
+  {
+   "name": "Rain Glass",
+   "desc": "Капли дождя на окнах — объёмные, стекают вниз",
+   "cat": "WORLD"
+  },
+  {
+   "name": "Thunderstorm",
+   "desc": "Гроза: настоящие молнии бьют в землю, вспышки и гром",
+   "cat": "WORLD"
+  },
+  {
+   "name": "Fullbright",
+   "desc": "Светло в пещерах и ночью — клавиша G",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Vespera Badge",
+   "desc": "Значок у ников игроков с Vespera Client",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "China Hat",
+   "desc": "Стеклянная шляпа-конус с неоновым ободком",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Hitboxes",
+   "desc": "Настоящие хитбоксы (F3+B) со своим цветом",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Block Overlay",
+   "desc": "Рамка блока под прицелом: свой цвет, космос, радуга, лёд",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Hand View",
+   "desc": "Размер, позиция, шейдер и обводка рук — двигай руки мышью в редакторе HUD",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Hand Swap",
+   "desc": "Смена рук по клавише, как в CS",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Sneakers",
+   "desc": "Кроссовки и ботинки на ногах — 8 видов",
+   "cat": "COSMETICS"
+  },
+  {
+   "name": "Accessories",
+   "desc": "Часы, очки, наушники, цепи, маски и др.",
+   "cat": "COSMETICS"
+  },
+  {
+   "name": "Back Items",
+   "desc": "Вещи за спиной: гитара, мечи, джетпак и др.",
+   "cat": "COSMETICS"
+  },
+  {
+   "name": "Time Changer",
+   "desc": "Своё время суток",
+   "cat": "WORLD"
+  },
+  {
+   "name": "Weather Changer",
+   "desc": "Своя погода — только у тебя",
+   "cat": "WORLD"
+  },
+  {
+   "name": "World Customizer",
+   "desc": "Небо, туман и облака или Aurora Sky",
+   "cat": "WORLD"
+  },
+  {
+   "name": "Atmosphere",
+   "desc": "Снег, сакура, черепа, звёзды и другие частицы по миру",
+   "cat": "WORLD"
+  },
+  {
+   "name": "Light Tint",
+   "desc": "Цвет освещения мира и яркость",
+   "cat": "WORLD"
+  },
+  {
+   "name": "Hand Shader",
+   "desc": "Стеклянные, цветные или радужные руки",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Armor Style",
+   "desc": "Скрыть, перекрасить (свой цвет или по прочности) или сделать броню прозрачной",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Capes",
+   "desc": "Свои плащи Vespera для твоего персонажа",
+   "cat": "COSMETICS"
+  },
+  {
+   "name": "Watermark",
+   "desc": "Логотип клиента и FPS",
+   "cat": "INTERFACE"
+  },
+  {
+   "name": "Keystrokes",
+   "desc": "WASD, мышь и пробел",
+   "cat": "INTERFACE"
+  },
+  {
+   "name": "Notifications",
+   "desc": "Уведомления: модули и события игры",
+   "cat": "INTERFACE"
+  },
+  {
+   "name": "Hotbar",
+   "desc": "Свой хотбар: 5 стилей, плавное выделение, номера слотов",
+   "cat": "INTERFACE"
+  },
+  {
+   "name": "Direction",
+   "desc": "Сторона света и градусы",
+   "cat": "INTERFACE"
+  },
+  {
+   "name": "Cooldowns",
+   "desc": "Откат перла, хоруса, булавы и любых предметов",
+   "cat": "COMBAT"
+  },
+  {
+   "name": "Pickup Log",
+   "desc": "Что подобрал за последние секунды",
+   "cat": "INTERFACE"
+  },
+  {
+   "name": "Effects",
+   "desc": "Иконки зелий с таймерами",
+   "cat": "INTERFACE"
+  },
+  {
+   "name": "Armor",
+   "desc": "Слоты брони и прочность",
+   "cat": "INTERFACE"
+  },
+  {
+   "name": "Scoreboard",
+   "desc": "Табло сервера: двигай, меняй размер и фон в редакторе HUD",
+   "cat": "INTERFACE"
+  },
+  {
+   "name": "Music",
+   "desc": "Что играет в плеере лаунчера",
+   "cat": "INTERFACE"
+  },
+  {
+   "name": "Inventory",
+   "desc": "Хотбар и рюкзак на экране",
+   "cat": "INTERFACE"
+  },
+  {
+   "name": "Combo",
+   "desc": "Серия ударов подряд",
+   "cat": "COMBAT"
+  },
+  {
+   "name": "Combat Guard",
+   "desc": "Предупреждение о выходе во время PvP-режима",
+   "cat": "COMBAT"
+  },
+  {
+   "name": "Crosshair Info",
+   "desc": "Откуда прилетел урон и прогресс ломания блока",
+   "cat": "COMBAT"
+  },
+  {
+   "name": "Nametags",
+   "desc": "Над игроками: предмет, ник, здоровье и пинг",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Kill Card",
+   "desc": "Карточка после убийства: кого, чем, с какого расстояния",
+   "cat": "COMBAT"
+  },
+  {
+   "name": "Kill Streak",
+   "desc": "Серия убийств: растущий герб, надпись и нарастающий звук",
+   "cat": "COMBAT"
+  },
+  {
+   "name": "TNT Timer",
+   "desc": "Таймер до взрыва над динамитом",
+   "cat": "COMBAT"
+  },
+  {
+   "name": "Speedometer",
+   "desc": "Скорость и график",
+   "cat": "INTERFACE"
+  },
+  {
+   "name": "Session Stats",
+   "desc": "Убийства, смерти, K/D и серия за сессию",
+   "cat": "COMBAT"
+  },
+  {
+   "name": "Durability Alert",
+   "desc": "Предупреждение, когда броня или инструмент почти сломаны",
+   "cat": "COMBAT"
+  },
+  {
+   "name": "Items Counter",
+   "desc": "Тотемы, яблоки, перлы, стрелы",
+   "cat": "COMBAT"
+  },
+  {
+   "name": "Zoom",
+   "desc": "Приближение на клавишу Z",
+   "cat": "UTILITY"
+  },
+  {
+   "name": "Third Person 360",
+   "desc": "Камера вокруг себя на 360°",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Aspect Ratio",
+   "desc": "Своё соотношение сторон — растянутое разрешение",
+   "cat": "UTILITY"
+  },
+  {
+   "name": "FPS Boost",
+   "desc": "Больше FPS и ровные кадры: три режима, от мягкого до максимума",
+   "cat": "UTILITY"
+  },
+  {
+   "name": "Streamer Mode",
+   "desc": "Скрывает ники, сервер, номер анки, мат и координаты для стрима",
+   "cat": "UTILITY"
+  },
+  {
+   "name": "Wings",
+   "desc": "Объёмные машущие крылья за спиной — 6 видов",
+   "cat": "COSMETICS"
+  },
+  {
+   "name": "Halo",
+   "desc": "Объёмный нимб над головой",
+   "cat": "COSMETICS"
+  },
+  {
+   "name": "Backpack",
+   "desc": "Рюкзак на спине",
+   "cat": "COSMETICS"
+  },
+  {
+   "name": "Hats",
+   "desc": "Шляпы на голове: мишка, волшебник, пилот, чёрная дыра, капибара",
+   "cat": "COSMETICS"
+  },
+  {
+   "name": "Pet",
+   "desc": "Питомец у плеча",
+   "cat": "COSMETICS"
+  },
+  {
+   "name": "Weapon Skins",
+   "desc": "Скины на мечи и булаву: ножи, молоты, жезл…",
+   "cat": "COSMETICS"
+  },
+  {
+   "name": "Pause Menu",
+   "desc": "Красивое меню паузы со своими обоями",
+   "cat": "INTERFACE"
+  },
+  {
+   "name": "Main Menu",
+   "desc": "Главное меню со скином, обоями и аккаунтами",
+   "cat": "INTERFACE"
+  },
+  {
+   "name": "Theme",
+   "desc": "Акцентный цвет клиента и стиль меню",
+   "cat": "INTERFACE"
+  }
+ ]
+}

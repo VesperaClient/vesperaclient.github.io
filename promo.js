@@ -6,7 +6,7 @@
   const $ = (id) => document.getElementById(id);
   const MSG = {
     not_found: 'Такого промокода нет.',
-    used_up: 'Промокод уже использовали все, кому он был выдан.',
+    used_up: 'Этот код уже использован.',
     already: 'Этот ПК уже получал пробный доступ.',
     ip_limit: 'С этой сети сегодня уже активировали промокод.',
     disabled: 'Промокоды сейчас не работают. Напиши в Discord.',
@@ -26,7 +26,7 @@
       const j = await r.json().catch(() => ({}));
       if (j.ok && j.key) {
         $('promoKey').textContent = j.key; $('promoOut').hidden = false;
-        say('Готово! Пробный доступ на сутки.');
+        say('Готово! Вот твой ключ.');
       } else say(MSG[j.error] || (r.status === 429 ? 'Слишком часто, попробуй через минуту.' : 'Промокод не сработал.'), true);
     } catch { say('Нет связи с сервером — попробуй ещё раз.', true); }
     btn.disabled = false;

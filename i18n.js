@@ -83,10 +83,11 @@
 
   // ---- цены ----
   const T = {
-    ru: { rate: 'Цены по курсу на', rub: 'Оплата в рублях — через FunPay.' },
-    en: { rate: 'Prices at the exchange rate of', rub: 'Ruble payments go through FunPay.' },
-    uk: { rate: 'Ціни за курсом на', rub: 'Оплата в рублях — через FunPay.' },
+    ru: { rate: 'Цены по курсу на', rub: 'Оплата в рублях — через FunPay.', funpay: 'Купить на FunPay', jar: 'Оплатить в банку' },
+    en: { rate: 'Prices at the exchange rate of', rub: 'Ruble payments go through FunPay.', funpay: 'Buy on FunPay', jar: 'Pay to the jar' },
+    uk: { rate: 'Ціни за курсом на', rub: 'Оплата в рублях — через FunPay.', funpay: 'Купити на FunPay', jar: 'Оплатити в банку' },
   }[lang];
+  const FUNPAY = 'https://funpay.com/users/14348470/';
   const locale = { ru: 'ru-RU', en: 'en-US', uk: 'uk-UA' }[lang];
   function money(usd) {
     const v = usd * (rates[cur] || FALLBACK[cur]);
@@ -108,6 +109,14 @@
       note.textContent = (cur === 'USD' ? '' : T.rate + ' ' + d + '. ') + (cur === 'RUB' ? T.rub : '');
       note.hidden = !note.textContent.trim();
     }
+    // рубли — оплата через FunPay (банка Monobank рубли не принимает): кнопки тарифов ведут туда
+    document.documentElement.dataset.cur = cur;
+    document.querySelectorAll('a[data-plan]').forEach(a => {
+      if (!a.dataset.jar) a.dataset.jar = a.getAttribute('href');
+      const rub = cur === 'RUB', txt = [...a.childNodes].find(n => n.nodeType === 3 && n.nodeValue.trim());
+      a.href = rub ? FUNPAY : a.dataset.jar;
+      if (txt) txt.nodeValue = rub ? T.funpay : T.jar;
+    });
     const label = document.getElementById('loc-label');
     if (label) label.textContent = lang.toUpperCase() + ' · ' + CURS[cur];
   }

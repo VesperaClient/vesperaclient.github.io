@@ -3,7 +3,7 @@
   {
    "id": "VISUALS",
    "name": "Визуалы",
-   "count": 42
+   "count": 44
   },
   {
    "id": "COMBAT",
@@ -155,6 +155,16 @@
   {
    "name": "Graffiti",
    "desc": "Рисунки баллончиком на блоках, круговое меню выбора",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Screen",
+   "desc": "Окно компьютера (YouTube и др.) на экране в мире",
+   "cat": "VISUALS"
+  },
+  {
+   "name": "Totem Skins",
+   "desc": "Свой вид тотема и каждого талисмана FunTime",
    "cat": "VISUALS"
   },
   {

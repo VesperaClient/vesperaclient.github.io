@@ -38,7 +38,7 @@ catalog.then(all => {
     Sneakers:{field:'style',from:'shoesR',pick:2},
     Pet:{field:'pet',from:'pets',pick:12,skip:[6,7]},
     Capes:{field:'cape',list:[[1,'Vespera'],[0,'Аврора'],[2,'Сакура'],[3,'Галактика'],[5,'Хамелеон']],pick:0},
-    Halo:{field:'kind3d',list:[[0,'Кольцо'],[1,'Корона'],[2,'Звёздный']],pick:0},
+    Halo:{field:'kind3d',list:[[0,'Кольцо'],[1,'Корона'],[2,'Звёздный'],[3,'Северное сияние']],pick:0},
     Accessories:{list:[
       [{glasses:1,neck:1,watch:1},'Очки, цепь, часы'],[{phones:1,neck:2,bracelet:1},'Наушники, шарф'],
       [{glasses:2,neck:5,earrings:2},'Неон-визор, кулон'],[{mask:2,bag:2,watch:3},'Маска ниндзя, сумка']],pick:0}

@@ -51,6 +51,7 @@
 <link rel="stylesheet" href="account.css">
 <script defer src="account.js"></script>
 <script defer src="promo.js"></script>
+<script defer src="pay.js"></script>
 <script defer src="i18n.js"></script>
 <style>#sign-in{display:none!important}</style>
 </head>
@@ -232,31 +233,54 @@
         <h3>2 недели</h3>
         <p class="price" data-usd="1.29"><b>57</b> грн</p>
         <p class="plan-note">На каникулы</p>
-        <a class="btn btn-ghost" href="https://send.monobank.ua/jar/972ztrndQU?a=57" target="_blank" rel="noopener">Оплатить в банку<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#out"/></svg></a>
+        <a class="btn btn-ghost" data-plan="2w" href="https://send.monobank.ua/jar/972ztrndQU?a=57" target="_blank" rel="noopener">Оплатить в банку<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#out"/></svg></a>
       </article>
       <article class="plan plan-popular">
         <svg class="plan-mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg>
         <span class="plan-tag">Выгоднее всего</span>
         <h3>Месяц</h3>
         <p class="price" data-usd="2.29"><b>100</b> грн</p>
-        <a class="btn btn-primary" href="https://send.monobank.ua/jar/972ztrndQU?a=100" target="_blank" rel="noopener">Оплатить в банку<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#out"/></svg></a>
+        <a class="btn btn-primary" data-plan="1mo" href="https://send.monobank.ua/jar/972ztrndQU?a=100" target="_blank" rel="noopener">Оплатить в банку<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#out"/></svg></a>
       </article>
       <article class="plan">
         <svg class="plan-mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg>
         <h3>3 месяца</h3>
         <p class="price" data-usd="5.69"><b>250</b> грн</p>
         <p class="plan-note">Дешевле на 17%, чем по месяцу</p>
-        <a class="btn btn-ghost" href="https://send.monobank.ua/jar/972ztrndQU?a=250" target="_blank" rel="noopener">Оплатить в банку<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#out"/></svg></a>
+        <a class="btn btn-ghost" data-plan="3mo" href="https://send.monobank.ua/jar/972ztrndQU?a=250" target="_blank" rel="noopener">Оплатить в банку<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#out"/></svg></a>
       </article>
     </div>
     <p class="fine price-rate" id="price-rate" hidden></p>
     <ul class="plan-includes">
-      <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg>134 визуальных модуля и редактор HUD</li>
+      <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg>136 визуальных модулей и редактор HUD</li>
       <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg>Арсенал: ножи, раскраски, наклейки</li>
       <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg>Косметика, эмоции, граффити</li>
       <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg>Все обновления, пока действует ключ</li>
     </ul>
-    <p class="fine">Как купить: оплати в банку Monobank (можно с любой карты), в комментарии укажи тариф и ID ПК из лаунчера, потом напиши в Discord — пришлём ключ. Можно и через FunPay. Минимальный срок — 2 недели. Две недели подряд можно взять не больше двух раз, дальше — месяц.</p>
+    <form class="promo pay" id="pay" novalidate hidden>
+      <h3><span>Оплата</span> · <span id="payPlan"></span> · <span id="paySum"></span> ₴</h3>
+      <div id="payAsk">
+        <p class="promo-lead">Впиши ID ПК — он в лаунчере, в окне ключа. Ключ будет работать только на этом ПК.</p>
+        <div class="promo-row pay-row">
+          <input id="payHw" placeholder="ID ПК: XXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" aria-label="ID ПК" maxlength="24">
+          <button class="btn btn-primary" type="submit">Продолжить</button>
+        </div>
+      </div>
+      <div id="payGo" hidden>
+        <p class="promo-lead">Сумма и код уже вписаны в банку. Не меняй комментарий: по нему мы находим оплату.</p>
+        <div class="promo-out pay-code">
+          <code id="payCode"></code>
+          <a class="btn btn-primary" id="payLink" target="_blank" rel="noopener">Открыть банку</a>
+        </div>
+      </div>
+      <p class="promo-msg" id="payMsg" role="status" aria-live="polite"></p>
+      <div class="promo-out" id="payOut" hidden>
+        <code id="payKey"></code>
+        <button class="btn btn-ghost" type="button" id="payCopy">Копировать</button>
+        <p>Вставь этот код в лаунчер → «Активировать». Он работает только на этом ПК.</p>
+      </div>
+    </form>
+    <p class="fine" id="howBuy">Как купить: оплати в банку Monobank (можно с любой карты), в комментарии укажи тариф и ID ПК из лаунчера, потом напиши в Discord — пришлём ключ. Можно и через FunPay. Минимальный срок — 2 недели. Две недели подряд можно взять не больше двух раз, дальше — месяц.</p>
     <form class="promo" id="promo" novalidate>
       <h3>Есть промокод?</h3>
       <p class="promo-lead">Получи пробный доступ. ID ПК — в лаунчере, на экране активации.</p>
@@ -293,7 +317,7 @@
       </details>
       <details>
         <summary>Как купить и получить ключ?</summary>
-        <p>Оплати выбранный тариф в банку Monobank (кнопка «Оплатить в банку» в тарифах, подойдёт любая карта), в комментарии укажи тариф и ID ПК — он есть в лаунчере в окне ключа. Потом напиши в Discord, пришлём ключ — вставляешь его в лаунчер, готово.</p>
+        <p id="howBuyFaq">Оплати выбранный тариф в банку Monobank (кнопка «Оплатить в банку» в тарифах, подойдёт любая карта), в комментарии укажи тариф и ID ПК — он есть в лаунчере в окне ключа. Потом напиши в Discord, пришлём ключ — вставляешь его в лаунчер, готово.</p>
       </details>
       <details>
         <summary>Можно перенести ключ на другой ПК?</summary>

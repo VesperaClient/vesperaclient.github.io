@@ -333,4 +333,9 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .promo-out{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin-top:8px}
 .promo-out code{overflow-wrap:anywhere;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#0b0e16;font-size:12px;max-height:96px;overflow:auto}
 .promo-out p{grid-column:1/-1;margin:0;color:var(--muted);font-size:14px}
+/* автооплата: та же карточка, что у промокода */
+.promo [hidden]{display:none}
+.pay{scroll-margin-top:110px}
+.pay-row{grid-template-columns:1fr auto}
+.pay-code code{font-size:20px;letter-spacing:.06em}
 @media (max-width:720px){.promo-row{grid-template-columns:1fr}.promo-out{grid-template-columns:1fr}}
